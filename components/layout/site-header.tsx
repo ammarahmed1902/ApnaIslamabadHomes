@@ -143,21 +143,19 @@ export function BrandMark({ inverse = false }: { inverse?: boolean }) {
   }
 
   return (
-    <Link href="/" className="group flex items-center gap-3" aria-label="Apna Islamabad Homes — home">
-      <span
-        aria-hidden="true"
-        className="grid size-10 place-items-center rounded-lg border border-white/25 bg-white text-xs font-black tracking-[-0.04em] text-[#001B50]"
-      >
-        AIH
-      </span>
-      <span className="leading-none">
-        <span className="block text-[15px] font-extrabold tracking-[-0.02em] text-white">
-          Apna Islamabad
-        </span>
-        <span className="mt-1 block text-[11px] font-bold uppercase tracking-[0.22em] text-blue-100">
-          Homes
-        </span>
-      </span>
+    <Link
+      href="/"
+      className="relative block h-24 w-40 shrink-0 overflow-hidden rounded-xl bg-white shadow-[0_10px_30px_rgba(0,0,0,0.18)] ring-1 ring-white/20 transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EBCB85]"
+      aria-label="Apna Islamabad Homes — home"
+    >
+      <Image
+        src="/apna-islamabad-homes-logo.svg"
+        alt="Apna Islamabad Homes"
+        width={1254}
+        height={1254}
+        unoptimized
+        className="absolute left-0 top-[-31px] h-40 w-40 max-w-none"
+      />
     </Link>
   );
 }
