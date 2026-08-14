@@ -50,7 +50,7 @@ export function BlogArticle({ post, relatedPosts }: BlogArticleProps) {
   };
 
   return (
-    <main className="bg-white text-slate-900">
+    <div className="bg-white text-slate-900">
       <section className="border-b border-blue-100 bg-[#F7F9FC]">
         <div className="mx-auto w-full max-w-5xl px-4 pb-12 pt-7 sm:px-6 sm:pb-16 lg:px-8">
           <Breadcrumbs
@@ -198,6 +198,6 @@ export function BlogArticle({ post, relatedPosts }: BlogArticleProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleStructuredData).replace(/</g, "\\u003c") }}
         type="application/ld+json"
       />
-    </main>
+    </div>
   );
 }

@@ -19,7 +19,6 @@ export function BlogCard({
   return (
     <article className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_12px_35px_rgba(15,23,42,0.06)] transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_18px_45px_rgba(0,27,80,0.12)]">
       <Link
-        aria-label={`Read ${post.title}`}
         className={`block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0044A1] ${
           featured ? "md:grid md:grid-cols-[1.15fr_1fr]" : ""
         }`}

@@ -24,3 +24,16 @@ test("finds a listing by property ID", () => {
   assert.equal(result.items[0]?.slug, "contemporary-apartment-f-8-islamabad");
 });
 
+test("normalizes fractional pages to an integer and keeps them bounded", () => {
+  const result = searchProperties({ page: "1.9" }, "SALE");
+  assert.equal(result.page, 1);
+});
+
+test("filters area only when a unit makes the numeric range meaningful", () => {
+  const result = searchProperties({ areaUnit: "MARLA", minArea: "10", maxArea: "10" });
+  assert.ok(result.total > 0);
+  assert.ok(result.items.every((property) => property.areaUnit === "MARLA" && property.area === 10));
+
+  const withoutUnit = searchProperties({ minArea: "1000000" });
+  assert.ok(withoutUnit.total > 0);
+});

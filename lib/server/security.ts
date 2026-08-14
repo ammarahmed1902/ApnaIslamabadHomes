@@ -47,9 +47,28 @@ export async function enforceRateLimit(
   scope: string,
   limit: number,
   windowSeconds: number,
+  options: { principal?: string } = {},
 ): Promise<void> {
+  const nowInSeconds = Math.floor(Date.now() / 1_000);
+  await database
+    .prepare(
+      `DELETE FROM request_rate_limits
+       WHERE key IN (
+         SELECT key FROM request_rate_limits
+         WHERE expires_at <= ?
+         ORDER BY expires_at ASC
+         LIMIT 50
+       )`,
+    )
+    .bind(nowInSeconds)
+    .run();
+
   const window = Math.floor(Date.now() / (windowSeconds * 1_000));
-  const key = await sha256(`${scope}|${clientAddress(request)}|${window}`);
+  const principal = options.principal?.trim();
+  const discriminator = principal
+    ? `principal:${principal}`
+    : `address:${clientAddress(request)}`;
+  const key = await sha256(`${scope}|${discriminator}|${window}`);
   const expiresAt = (window + 1) * windowSeconds;
   const row = await database
     .prepare(

@@ -135,7 +135,19 @@ export function HomePageContent() {
       <section className="bg-[#F7F9FC] py-16 sm:py-20">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="People behind the advice" title="Meet our featured property specialists" description="Verified profiles with clear areas of focus, so you know who is handling your brief." href="/agents" linkLabel="Meet every agent" />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{agents.map((agent) => <AgentCard key={agent.id} agent={agent} />)}</div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {agents.map((agent) => (
+              <AgentCard
+                key={agent.id}
+                agent={agent}
+                listingCount={properties.filter(
+                  (property) =>
+                    property.status === "PUBLISHED" &&
+                    property.agentSlug === agent.slug,
+                ).length}
+              />
+            ))}
+          </div>
         </div>
       </section>
 
@@ -169,7 +181,7 @@ export function HomePageContent() {
           <div>
             <p className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.2em] text-[#EBCB85]"><CheckCircle2 className="size-4" aria-hidden="true" /> Market notes, not marketing noise</p>
             <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.035em]">Get useful Islamabad property updates.</h2>
-            <p className="mt-3 max-w-xl text-sm leading-6 text-blue-100">Occasional guides, new verified inventory, and project updates. Unsubscribe whenever you like.</p>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-blue-100">Occasional guides, new verified inventory, and project updates. No daily noise.</p>
           </div>
           <NewsletterForm />
         </div>
@@ -177,4 +189,3 @@ export function HomePageContent() {
     </>
   );
 }
-

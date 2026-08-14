@@ -12,12 +12,16 @@ const whatsapp =
 const whatsappMessage =
   process.env.NEXT_PUBLIC_WHATSAPP_MESSAGE ||
   "Hi! I’m interested in a property listed on Apna Islamabad Homes. Could you please share more details?\n";
+const domain = (
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+  "https://apnaislamabadhomes.com"
+).replace(/\/$/, "");
 const mapQuery = encodeURIComponent(officeAddress);
 
 export const siteSettings = {
   name: "Apna Islamabad Homes",
   shortName: "AIH",
-  domain: "https://apnaislamabadhomes.com",
+  domain,
   description:
     "Verified Islamabad properties, considered investment guidance, and a clearer way to buy, rent, and list real estate.",
   officeAddress,

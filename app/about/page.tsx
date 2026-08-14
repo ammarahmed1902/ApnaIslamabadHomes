@@ -40,7 +40,7 @@ export default function AboutPage() {
   };
 
   return (
-    <main className="bg-[#F7F9FC] text-slate-900">
+    <div className="bg-[#F7F9FC] text-slate-900">
       <section className="relative overflow-hidden bg-[#001B50] py-16 text-white sm:py-20 lg:py-24">
         <div className="absolute -right-24 -top-32 size-[420px] rounded-full border border-white/10" />
         <div className="absolute -bottom-24 left-1/3 size-64 rounded-full bg-[#0044A1]/30 blur-3xl" />
@@ -165,6 +165,6 @@ export default function AboutPage() {
       </section>
 
       <script dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationStructuredData).replace(/</g, "\\u003c") }} type="application/ld+json" />
-    </main>
+    </div>
   );
 }

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { success } from "@/lib/server/api";
+import { parseFormData, success } from "@/lib/server/api";
 import { ADMIN_ROLES, requireRoles } from "@/lib/server/auth";
 import { getDatabase } from "@/lib/server/db";
 import { ApiError, errorResponse } from "@/lib/server/errors";
@@ -51,14 +51,6 @@ export async function POST(request: Request) {
     requireSameOrigin(request);
     const database = await getDatabase();
     await enforceRateLimit(database, request, "property-submission-media", 4, 60 * 60);
-    const contentLength = Number(request.headers.get("content-length") ?? "0");
-    if (contentLength > MAX_SUBMISSION_TOTAL_BYTES + 1_000_000) {
-      throw new ApiError(
-        413,
-        "UPLOAD_TOO_LARGE",
-        "The combined image upload must be smaller than 32 MB.",
-      );
-    }
     if (!request.headers.get("content-type")?.startsWith("multipart/form-data")) {
       throw new ApiError(
         415,
@@ -68,8 +60,17 @@ export async function POST(request: Request) {
     }
     let formData: FormData;
     try {
-      formData = await request.formData();
-    } catch {
+      formData = await parseFormData(
+        request,
+        MAX_SUBMISSION_TOTAL_BYTES + 1_000_000,
+        new ApiError(
+          413,
+          "UPLOAD_TOO_LARGE",
+          "The combined image upload must be smaller than 32 MB.",
+        ),
+      );
+    } catch (error) {
+      if (error instanceof ApiError) throw error;
       throw new ApiError(400, "INVALID_FORM_DATA", "The image upload is invalid.");
     }
     const values = [

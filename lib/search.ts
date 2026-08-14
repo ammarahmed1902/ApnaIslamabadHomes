@@ -1,5 +1,10 @@
 import { properties } from "./data";
-import type { Property, PropertyPurpose, PropertyType } from "./domain";
+import type {
+  AreaUnit,
+  Property,
+  PropertyPurpose,
+  PropertyType,
+} from "./domain";
 
 export type PropertySearchParams = {
   purpose?: string;
@@ -9,6 +14,9 @@ export type PropertySearchParams = {
   maxPrice?: string;
   beds?: string;
   baths?: string;
+  minArea?: string;
+  maxArea?: string;
+  areaUnit?: string;
   verified?: string;
   featured?: string;
   propertyId?: string;
@@ -29,6 +37,9 @@ export function searchProperties(
   const maxPrice = numberOrUndefined(params.maxPrice);
   const beds = numberOrUndefined(params.beds);
   const baths = numberOrUndefined(params.baths);
+  const minArea = numberOrUndefined(params.minArea);
+  const maxArea = numberOrUndefined(params.maxArea);
+  const areaUnit = params.areaUnit as AreaUnit | undefined;
 
   const filtered = properties
     .filter((property) => property.status === "PUBLISHED")
@@ -51,6 +62,15 @@ export function searchProperties(
     .filter(
       (property) => baths === undefined || (property.bathrooms ?? 0) >= baths,
     )
+    .filter((property) => !areaUnit || property.areaUnit === areaUnit)
+    .filter(
+      (property) =>
+        !areaUnit || minArea === undefined || property.area >= minArea,
+    )
+    .filter(
+      (property) =>
+        !areaUnit || maxArea === undefined || property.area <= maxArea,
+    )
     .filter((property) => params.verified !== "true" || property.verified)
     .filter((property) => params.featured !== "true" || property.featured)
     .filter(
@@ -71,7 +91,8 @@ export function searchProperties(
   });
 
   const pages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
-  const page = Math.min(Math.max(numberOrUndefined(params.page) ?? 1, 1), pages);
+  const requestedPage = integerOrUndefined(params.page) ?? 1;
+  const page = Math.min(Math.max(requestedPage, 1), pages);
   const start = (page - 1) * PAGE_SIZE;
 
   return {
@@ -82,9 +103,13 @@ export function searchProperties(
   };
 }
 
+function integerOrUndefined(value?: string): number | undefined {
+  const parsed = numberOrUndefined(value);
+  return parsed === undefined ? undefined : Math.trunc(parsed);
+}
+
 function numberOrUndefined(value?: string): number | undefined {
   if (!value) return undefined;
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : undefined;
 }
-

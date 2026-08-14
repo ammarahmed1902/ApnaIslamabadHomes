@@ -7,12 +7,8 @@ import { enforceRateLimit } from "@/lib/server/security";
 import {
   listNewsletterSubscribers,
   subscribeToNewsletter,
-  unsubscribeFromNewsletter,
 } from "@/lib/server/services/leads";
-import {
-  newsletterSchema,
-  newsletterUnsubscribeSchema,
-} from "@/lib/validation/newsletter";
+import { newsletterSchema } from "@/lib/validation/newsletter";
 
 const listQuerySchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
@@ -24,26 +20,30 @@ export async function POST(request: Request) {
     const database = await getDatabase();
     await enforceRateLimit(database, request, "newsletter", 10, 10 * 60);
     const input = await parseJson(request, newsletterSchema);
-    const subscriber = await subscribeToNewsletter(database, input);
+    await subscribeToNewsletter(database, input);
     return success(
-      { subscriber },
-      { status: 201, message: "You are subscribed to Islamabad property updates." },
+      {},
+      {
+        status: 202,
+        message: "If this address is eligible, your subscription request has been recorded.",
+      },
     );
   } catch (error) {
     return errorResponse(error);
   }
 }
 
-export async function DELETE(request: Request) {
-  try {
-    const database = await getDatabase();
-    await enforceRateLimit(database, request, "newsletter-unsubscribe", 10, 10 * 60);
-    const input = await parseJson(request, newsletterUnsubscribeSchema);
-    await unsubscribeFromNewsletter(database, input.email);
-    return success({}, { message: "You have been unsubscribed." });
-  } catch (error) {
-    return errorResponse(error);
-  }
+export function DELETE() {
+  return Response.json(
+    {
+      error: "Use the secure unsubscribe link in a newsletter message or contact us for help.",
+      code: "UNSUBSCRIBE_TOKEN_REQUIRED",
+    },
+    {
+      status: 405,
+      headers: { Allow: "GET, POST" },
+    },
+  );
 }
 
 export async function GET(request: Request) {

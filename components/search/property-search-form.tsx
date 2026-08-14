@@ -1,7 +1,7 @@
 import { Search, SlidersHorizontal } from "lucide-react";
 import Link from "next/link";
 
-import type { PropertyPurpose, PropertyType } from "@/lib/domain";
+import type { AreaUnit, PropertyPurpose, PropertyType } from "@/lib/domain";
 import type { PropertySearchParams } from "@/lib/search";
 import { propertyTypeLabel } from "@/lib/format";
 
@@ -18,6 +18,14 @@ const PROPERTY_TYPES: PropertyType[] = [
   "VILLA",
   "WAREHOUSE",
   "OTHER",
+];
+
+const AREA_UNITS: Array<{ label: string; value: AreaUnit }> = [
+  { label: "Marla", value: "MARLA" },
+  { label: "Kanal", value: "KANAL" },
+  { label: "Square feet", value: "SQUARE_FEET" },
+  { label: "Square yards", value: "SQUARE_YARDS" },
+  { label: "Square metres", value: "SQUARE_METERS" },
 ];
 
 type PropertySearchFormProps = {
@@ -42,6 +50,7 @@ export function PropertySearchForm({
 
   return (
     <form action={action} method="get" className="w-full" role="search">
+      {params.sort ? <input type="hidden" name="sort" value={params.sort} /> : null}
       <div
         className={
           advanced
@@ -102,7 +111,7 @@ export function PropertySearchForm({
                   name="minPrice"
                   defaultValue={params.minPrice ?? ""}
                   min="0"
-                  step="50000"
+                  step="1"
                   inputMode="numeric"
                   placeholder="PKR"
                   className={fieldClass}
@@ -117,12 +126,65 @@ export function PropertySearchForm({
                   name="maxPrice"
                   defaultValue={params.maxPrice ?? ""}
                   min="0"
-                  step="50000"
+                  step="1"
                   inputMode="numeric"
                   placeholder="PKR"
                   className={fieldClass}
                 />
               </label>
+            </div>
+
+            <div className="space-y-3">
+              <label className="block">
+                <span className="mb-1.5 block text-sm font-semibold text-[#344054]">
+                  Area unit
+                </span>
+                <select
+                  name="areaUnit"
+                  defaultValue={params.areaUnit ?? ""}
+                  className={fieldClass}
+                >
+                  <option value="">Any area</option>
+                  {AREA_UNITS.map((unit) => (
+                    <option key={unit.value} value={unit.value}>
+                      {unit.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <div className="grid grid-cols-2 gap-3">
+                <label className="block">
+                  <span className="mb-1.5 block text-sm font-semibold text-[#344054]">
+                    Minimum area
+                  </span>
+                  <input
+                    type="number"
+                    name="minArea"
+                    defaultValue={params.minArea ?? ""}
+                    min="0"
+                    step="0.1"
+                    inputMode="decimal"
+                    className={fieldClass}
+                  />
+                </label>
+                <label className="block">
+                  <span className="mb-1.5 block text-sm font-semibold text-[#344054]">
+                    Maximum area
+                  </span>
+                  <input
+                    type="number"
+                    name="maxArea"
+                    defaultValue={params.maxArea ?? ""}
+                    min="0"
+                    step="0.1"
+                    inputMode="decimal"
+                    className={fieldClass}
+                  />
+                </label>
+              </div>
+              <p className="text-xs leading-5 text-[#667085]">
+                Select an area unit before entering a minimum or maximum.
+              </p>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
@@ -201,7 +263,7 @@ export function PropertySearchForm({
               name="maxPrice"
               defaultValue={params.maxPrice ?? ""}
               min="0"
-              step="50000"
+              step="1"
               inputMode="numeric"
               placeholder="Any budget"
               className={fieldClass}

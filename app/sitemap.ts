@@ -3,7 +3,7 @@ import { agents, blogPosts, locations, projects, properties } from "@/lib/data";
 import { siteSettings } from "@/lib/site-settings";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ["", "/buy", "/rent", "/properties", "/projects", "/agents", "/about", "/blog", "/contact", "/list-your-property", "/privacy", "/terms"];
+  const staticRoutes = ["", "/buy", "/rent", "/properties", "/projects", "/agents", "/islamabad", "/about", "/blog", "/contact", "/list-your-property", "/privacy", "/terms"];
   const now = new Date();
 
   return [
@@ -15,4 +15,3 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...blogPosts.map((post) => ({ url: `${siteSettings.domain}/blog/${post.slug}`, lastModified: new Date(post.publishedAt), changeFrequency: "monthly" as const, priority: 0.65 })),
   ];
 }
-

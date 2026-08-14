@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function AgentsPage() {
   return (
-    <main className="bg-[#F7F9FC] text-slate-900">
+    <div className="bg-[#F7F9FC] text-slate-900">
       <section className="relative overflow-hidden bg-[#001B50] py-16 text-white sm:py-20 lg:py-24">
         <div className="absolute -right-28 -top-36 size-[430px] rounded-full border border-white/10" />
         <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -87,6 +87,6 @@ export default function AgentsPage() {
           </Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

@@ -123,7 +123,7 @@ export default async function PropertyPage({ params }: PropertyPageProps) {
   };
 
   return (
-    <main className="bg-[#F7F9FC] pb-28 lg:pb-20">
+    <div className="bg-[#F7F9FC] pb-28 lg:pb-20">
       <div className="mx-auto max-w-7xl px-4 pb-6 pt-6 sm:px-6 lg:px-8">
         <Breadcrumbs
           items={[
@@ -189,26 +189,34 @@ export default async function PropertyPage({ params }: PropertyPageProps) {
               <dl className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {property.bedrooms !== undefined ? (
                   <div className="rounded-xl border border-[#E4E7EC] bg-white p-4">
-                    <BedDouble aria-hidden="true" className="size-5 text-[#0044A1]" />
-                    <dt className="mt-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#667085]">Bedrooms</dt>
+                    <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-[#667085]">
+                      <BedDouble aria-hidden="true" className="size-5 text-[#0044A1]" />
+                      <span className="mt-3 block">Bedrooms</span>
+                    </dt>
                     <dd className="mt-1 text-lg font-bold text-[#101828]">{property.bedrooms}</dd>
                   </div>
                 ) : null}
                 {property.bathrooms !== undefined ? (
                   <div className="rounded-xl border border-[#E4E7EC] bg-white p-4">
-                    <Bath aria-hidden="true" className="size-5 text-[#0044A1]" />
-                    <dt className="mt-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#667085]">Bathrooms</dt>
+                    <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-[#667085]">
+                      <Bath aria-hidden="true" className="size-5 text-[#0044A1]" />
+                      <span className="mt-3 block">Bathrooms</span>
+                    </dt>
                     <dd className="mt-1 text-lg font-bold text-[#101828]">{property.bathrooms}</dd>
                   </div>
                 ) : null}
                 <div className="rounded-xl border border-[#E4E7EC] bg-white p-4">
-                  <Maximize2 aria-hidden="true" className="size-5 text-[#0044A1]" />
-                  <dt className="mt-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#667085]">Area</dt>
+                  <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-[#667085]">
+                    <Maximize2 aria-hidden="true" className="size-5 text-[#0044A1]" />
+                    <span className="mt-3 block">Area</span>
+                  </dt>
                   <dd className="mt-1 text-lg font-bold text-[#101828]">{formatArea(property.area, property.areaUnit)}</dd>
                 </div>
                 <div className="rounded-xl border border-[#E4E7EC] bg-white p-4">
-                  <Home aria-hidden="true" className="size-5 text-[#0044A1]" />
-                  <dt className="mt-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#667085]">Type</dt>
+                  <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-[#667085]">
+                    <Home aria-hidden="true" className="size-5 text-[#0044A1]" />
+                    <span className="mt-3 block">Type</span>
+                  </dt>
                   <dd className="mt-1 text-lg font-bold text-[#101828]">{propertyTypeLabel(property.type)}</dd>
                 </div>
               </dl>
@@ -333,7 +341,7 @@ export default async function PropertyPage({ params }: PropertyPageProps) {
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
-    </main>
+    </div>
   );
 }
 
@@ -348,13 +356,13 @@ function DetailRow({
 }) {
   return (
     <div className="flex items-center gap-4 border-b border-[#E4E7EC] pb-4">
-      <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-[#EAF2FF] text-[#0044A1] [&>svg]:size-5">
-        {icon}
-      </span>
-      <div>
-        <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-[#667085]">{label}</dt>
-        <dd className="mt-1 font-bold text-[#101828]">{value}</dd>
-      </div>
+      <dt className="flex items-center gap-4 text-xs font-semibold uppercase tracking-[0.1em] text-[#667085]">
+        <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-[#EAF2FF] text-[#0044A1] [&>svg]:size-5">
+          {icon}
+        </span>
+        {label}
+      </dt>
+      <dd className="ml-auto text-right font-bold text-[#101828]">{value}</dd>
     </div>
   );
 }

@@ -32,9 +32,22 @@ export function PropertyListings({
   title,
 }: PropertyListingsProps) {
   const result = searchProperties(params, forcedPurpose);
+  const minimumPrice = finiteNumber(params.minPrice);
+  const maximumPrice = finiteNumber(params.maxPrice);
+  const minimumArea = finiteNumber(params.minArea);
+  const maximumArea = finiteNumber(params.maxArea);
+  const invalidPriceRange =
+    minimumPrice !== undefined &&
+    maximumPrice !== undefined &&
+    minimumPrice > maximumPrice;
+  const invalidAreaRange =
+    Boolean(params.areaUnit) &&
+    minimumArea !== undefined &&
+    maximumArea !== undefined &&
+    minimumArea > maximumArea;
 
   return (
-    <main className="min-h-screen bg-[#F7F9FC] pb-20">
+    <div className="min-h-screen bg-[#F7F9FC] pb-20">
       <section className="border-b border-[#D7E2F2] bg-[#EAF2FF]">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
           <Breadcrumbs
@@ -89,6 +102,16 @@ export function PropertyListings({
           </aside>
 
           <section aria-labelledby="results-heading">
+            {invalidPriceRange || invalidAreaRange ? (
+              <div
+                className="mb-5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900"
+                role="alert"
+              >
+                {invalidPriceRange
+                  ? "Minimum price cannot be greater than maximum price."
+                  : "Minimum area cannot be greater than maximum area."}
+              </div>
+            ) : null}
             <div className="mb-6 flex flex-col justify-between gap-4 border-b border-[#E4E7EC] pb-5 sm:flex-row sm:items-end">
               <div>
                 <h2 id="results-heading" className="text-2xl font-extrabold tracking-tight text-[#101828]">
@@ -153,13 +176,19 @@ export function PropertyListings({
           </section>
         </div>
       </div>
-    </main>
+    </div>
   );
+}
+
+function finiteNumber(value?: string): number | undefined {
+  if (!value) return undefined;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : undefined;
 }
 
 export function PropertyListingsSkeleton() {
   return (
-    <main className="min-h-screen bg-[#F7F9FC] pb-20" aria-busy="true" aria-label="Loading properties">
+    <div className="min-h-screen bg-[#F7F9FC] pb-20" aria-busy="true" aria-label="Loading properties">
       <div className="h-64 animate-pulse bg-[#EAF2FF]" />
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[280px_minmax(0,1fr)] lg:px-8">
         <div className="hidden h-[560px] animate-pulse rounded-2xl bg-white lg:block" />
@@ -180,7 +209,6 @@ export function PropertyListingsSkeleton() {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }
-

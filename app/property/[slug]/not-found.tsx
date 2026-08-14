@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export default function PropertyNotFound() {
   return (
-    <main className="grid min-h-[70vh] place-items-center bg-[#F7F9FC] px-4 py-20">
+    <div className="grid min-h-[70vh] place-items-center bg-[#F7F9FC] px-4 py-20">
       <div className="max-w-xl text-center">
         <span className="mx-auto grid size-16 place-items-center rounded-full bg-[#EAF2FF] text-[#0044A1]">
           <Home aria-hidden="true" className="size-7" />
@@ -21,7 +21,6 @@ export default function PropertyNotFound() {
           Browse available properties
         </Link>
       </div>
-    </main>
+    </div>
   );
 }
-

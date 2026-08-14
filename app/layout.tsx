@@ -24,6 +24,11 @@ export const metadata: Metadata = {
   },
   description: siteSettings.description,
   applicationName: siteSettings.name,
+  icons: {
+    icon: [{ url: "/apna-islamabad-homes-logo.svg", type: "image/svg+xml" }],
+    shortcut: "/apna-islamabad-homes-logo.svg",
+    apple: "/apna-islamabad-homes-logo.svg",
+  },
   keywords: ["Islamabad property", "homes for sale Islamabad", "Islamabad rent", "property projects Islamabad"],
   authors: [{ name: siteSettings.name }],
   alternates: { canonical: "/" },

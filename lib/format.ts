@@ -15,9 +15,13 @@ export function formatPropertyPrice(
   let value: string;
 
   if (price >= 10_000_000) {
-    value = `PKR ${(price / 10_000_000).toFixed(price % 10_000_000 ? 1 : 0)} Crore`;
+    value = `PKR ${new Intl.NumberFormat("en-PK", {
+      maximumFractionDigits: 2,
+    }).format(price / 10_000_000)} Crore`;
   } else if (price >= 100_000) {
-    value = `PKR ${(price / 100_000).toFixed(price % 100_000 ? 1 : 0)} Lac`;
+    value = `PKR ${new Intl.NumberFormat("en-PK", {
+      maximumFractionDigits: 2,
+    }).format(price / 100_000)} Lac`;
   } else {
     value = `PKR ${new Intl.NumberFormat("en-PK").format(price)}`;
   }
@@ -46,4 +50,3 @@ export function formatDate(date: string): string {
     year: "numeric",
   }).format(new Date(date));
 }
-

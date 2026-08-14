@@ -1,6 +1,6 @@
 export default function LoadingProperty() {
   return (
-    <main className="min-h-screen animate-pulse bg-[#F7F9FC]" aria-busy="true" aria-label="Loading property">
+    <div className="min-h-screen animate-pulse bg-[#F7F9FC]" aria-busy="true" aria-label="Loading property">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <div className="h-4 w-72 rounded bg-[#E4E7EC]" />
         <div className="mt-6 h-[460px] rounded-2xl bg-[#EAF2FF]" />
@@ -18,7 +18,6 @@ export default function LoadingProperty() {
           <div className="hidden h-96 rounded-2xl bg-white lg:block" />
         </div>
       </div>
-    </main>
+    </div>
   );
 }
-

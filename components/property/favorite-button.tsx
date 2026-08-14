@@ -1,7 +1,7 @@
 "use client";
 
 import { Heart } from "lucide-react";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 const STORAGE_KEY = "aih:favourite-properties";
 
@@ -9,20 +9,6 @@ type FavoriteButtonProps = {
   propertyId: string;
   propertyTitle: string;
 };
-
-let serverFavoritesPromise: Promise<string[] | null> | null = null;
-
-function loadServerFavorites() {
-  serverFavoritesPromise ??= fetch("/api/favorites")
-    .then(async (response) => {
-      if (response.status === 401) return null;
-      if (!response.ok) throw new Error("Unable to sync saved properties.");
-      const payload = (await response.json()) as { favorites?: { id?: string; propertyId?: string }[] };
-      return (payload.favorites ?? []).map((item) => item.propertyId ?? item.id ?? "").filter(Boolean);
-    })
-    .catch(() => null);
-  return serverFavoritesPromise;
-}
 
 function readFavorites(stored?: string | null): string[] {
   try {
@@ -64,18 +50,6 @@ export function FavoriteButton({
   );
   const isFavorite = readFavorites(serializedFavorites).includes(propertyId);
 
-  useEffect(() => {
-    let active = true;
-    loadServerFavorites().then((serverIds) => {
-      if (!active || !serverIds) return;
-      const local = readFavorites(window.localStorage.getItem(STORAGE_KEY));
-      const merged = [...new Set([...local, ...serverIds])];
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
-      window.dispatchEvent(new Event("aih:favourites-changed"));
-    });
-    return () => { active = false; };
-  }, []);
-
   async function toggleFavorite() {
     const favorites = readFavorites(serializedFavorites);
     const nextFavorites = favorites.includes(propertyId)
@@ -97,6 +71,8 @@ export function FavoriteButton({
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
       window.dispatchEvent(new Event("aih:favourites-changed"));
       setSyncMessage("Could not update your saved properties.");
+    } else if (response.status === 401) {
+      setSyncMessage("Saved on this device. Sign in to sync it with your account.");
     }
   }
 

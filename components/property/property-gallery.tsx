@@ -12,23 +12,29 @@ type PropertyGalleryProps = {
 export function PropertyGallery({ images, title }: PropertyGalleryProps) {
   const gallery = images.filter(Boolean);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLButtonElement | null>(null);
+  const isOpen = activeIndex !== null;
 
   useEffect(() => {
-    if (activeIndex === null) return;
+    if (!isOpen) return;
 
+    const dialog = dialogRef.current;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    if (dialog && !dialog.open) dialog.showModal();
     closeButtonRef.current?.focus();
 
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setActiveIndex(null);
       if (event.key === "ArrowLeft") {
+        event.preventDefault();
         setActiveIndex((index) =>
           index === null ? null : (index - 1 + gallery.length) % gallery.length,
         );
       }
       if (event.key === "ArrowRight") {
+        event.preventDefault();
         setActiveIndex((index) =>
           index === null ? null : (index + 1) % gallery.length,
         );
@@ -39,8 +45,13 @@ export function PropertyGallery({ images, title }: PropertyGalleryProps) {
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
+      if (dialog?.open) dialog.close();
+      const opener = openerRef.current;
+      requestAnimationFrame(() => {
+        if (opener?.isConnected) opener.focus();
+      });
     };
-  }, [activeIndex, gallery.length]);
+  }, [isOpen, gallery.length]);
 
   if (gallery.length === 0) return null;
 
@@ -56,6 +67,15 @@ export function PropertyGallery({ images, title }: PropertyGalleryProps) {
     );
   }
 
+  function openGallery(index: number, opener: HTMLButtonElement) {
+    openerRef.current = opener;
+    setActiveIndex(index);
+  }
+
+  function closeGallery() {
+    setActiveIndex(null);
+  }
+
   return (
     <>
       <div className="relative sm:hidden">
@@ -64,7 +84,7 @@ export function PropertyGallery({ images, title }: PropertyGalleryProps) {
             <button
               key={`${image}-${index}`}
               type="button"
-              onClick={() => setActiveIndex(index)}
+              onClick={(event) => openGallery(index, event.currentTarget)}
               aria-label={`Open photo ${index + 1} of ${gallery.length}`}
               className="relative aspect-[4/3] w-[88%] shrink-0 snap-center overflow-hidden rounded-xl bg-[#EAF2FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0044A1]"
             >
@@ -91,7 +111,7 @@ export function PropertyGallery({ images, title }: PropertyGalleryProps) {
       >
         <button
           type="button"
-          onClick={() => setActiveIndex(0)}
+          onClick={(event) => openGallery(0, event.currentTarget)}
           aria-label={`Open main photo of ${title}`}
           className="group relative overflow-hidden bg-[#EAF2FF] focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-white"
         >
@@ -113,7 +133,7 @@ export function PropertyGallery({ images, title }: PropertyGalleryProps) {
                 <button
                   key={index}
                   type="button"
-                  onClick={() => setActiveIndex(index)}
+                  onClick={(event) => openGallery(index, event.currentTarget)}
                   aria-label={`Open photo ${index + 1} of ${gallery.length}`}
                   className="group relative overflow-hidden bg-[#EAF2FF] focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-white"
                 >
@@ -137,7 +157,7 @@ export function PropertyGallery({ images, title }: PropertyGalleryProps) {
         ) : (
           <button
             type="button"
-            onClick={() => setActiveIndex(0)}
+            onClick={(event) => openGallery(0, event.currentTarget)}
             className="absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-bold text-[#001B50] shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <Images aria-hidden="true" className="size-4" />
@@ -147,16 +167,20 @@ export function PropertyGallery({ images, title }: PropertyGalleryProps) {
       </div>
 
       {activeIndex !== null ? (
-        <div
-          role="dialog"
-          aria-modal="true"
+        <dialog
+          ref={dialogRef}
           aria-label={`${title} photo gallery`}
-          className="fixed inset-0 z-[100] grid place-items-center bg-[#000B22]/95 p-4 sm:p-8"
+          onCancel={(event) => {
+            event.preventDefault();
+            closeGallery();
+          }}
+          onClose={closeGallery}
+          className="fixed inset-0 z-[100] m-0 hidden h-dvh max-h-none w-screen max-w-none place-items-center overflow-hidden border-0 bg-[#000B22]/95 p-4 backdrop:bg-[#000B22]/95 open:grid sm:p-8"
         >
           <button
             ref={closeButtonRef}
             type="button"
-            onClick={() => setActiveIndex(null)}
+            onClick={closeGallery}
             aria-label="Close photo gallery"
             className="absolute right-4 top-4 z-10 inline-flex size-11 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:right-8 sm:top-8"
           >
@@ -198,7 +222,7 @@ export function PropertyGallery({ images, title }: PropertyGalleryProps) {
           <p aria-live="polite" className="absolute bottom-4 rounded-full bg-black/40 px-4 py-2 text-sm font-semibold text-white sm:bottom-8">
             {activeIndex + 1} / {gallery.length}
           </p>
-        </div>
+        </dialog>
       ) : null}
     </>
   );

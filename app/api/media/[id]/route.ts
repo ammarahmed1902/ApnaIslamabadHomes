@@ -1,7 +1,8 @@
 import { success } from "@/lib/server/api";
 import {
   ADMIN_ROLES,
-  optionalUser,
+  MEDIA_ROLES,
+  requireRoles,
   requireUser,
 } from "@/lib/server/auth";
 import { getDatabase } from "@/lib/server/db";
@@ -23,9 +24,22 @@ export async function GET(request: Request, context: Context) {
     const id = idSchema.parse(rawId);
     const media = await findMedia(database, id);
     if (media.visibility !== "PUBLIC") {
-      const user = await optionalUser(request, database);
-      const isAdmin = user?.roles.some((role) => ADMIN_ROLES.includes(role as "SUPER_ADMIN" | "ADMIN"));
-      if (!user || (user.id !== media.uploadedBy && !isAdmin)) {
+      let user;
+      try {
+        user = await requireUser(request, database);
+      } catch (error) {
+        if (
+          error instanceof ApiError &&
+          (error.status === 401 || error.status === 403)
+        ) {
+          throw new ApiError(404, "NOT_FOUND", "Media not found.");
+        }
+        throw error;
+      }
+      const isAdmin = user.roles.some((role) =>
+        ADMIN_ROLES.includes(role as "SUPER_ADMIN" | "ADMIN"),
+      );
+      if (user.id !== media.uploadedBy && !isAdmin) {
         throw new ApiError(404, "NOT_FOUND", "Media not found.");
       }
     }
@@ -51,7 +65,7 @@ export async function DELETE(request: Request, context: Context) {
   try {
     requireSameOrigin(request);
     const database = await getDatabase();
-    const actor = await requireUser(request, database);
+    const actor = await requireRoles(request, database, MEDIA_ROLES);
     const { id: rawId } = await context.params;
     const id = idSchema.parse(rawId);
     const media = await findMedia(database, id);

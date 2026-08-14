@@ -48,7 +48,7 @@ export function AgentProfile({ agent, listings }: AgentProfileProps) {
   };
 
   return (
-    <main className="bg-[#F7F9FC] text-slate-900">
+    <div className="bg-[#F7F9FC] text-slate-900">
       <div className="mx-auto w-full max-w-7xl px-4 pb-5 pt-7 sm:px-6 lg:px-8">
         <Breadcrumbs
           items={[
@@ -87,18 +87,24 @@ export function AgentProfile({ agent, listings }: AgentProfileProps) {
 
           <dl className="mt-9 grid gap-4 sm:grid-cols-3">
             <div className="rounded-xl border border-slate-200 bg-[#F7F9FC] p-4">
-              <BriefcaseBusiness aria-hidden="true" className="size-5 text-[#CA9C3A]" />
-              <dt className="mt-4 text-xs font-medium uppercase tracking-wide text-slate-500">Experience</dt>
+              <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">
+                <BriefcaseBusiness aria-hidden="true" className="size-5 text-[#CA9C3A]" />
+                <span className="mt-4 block">Experience</span>
+              </dt>
               <dd className="mt-1 font-semibold text-[#001B50]">{agent.experienceYears} years</dd>
             </div>
             <div className="rounded-xl border border-slate-200 bg-[#F7F9FC] p-4">
-              <Languages aria-hidden="true" className="size-5 text-[#CA9C3A]" />
-              <dt className="mt-4 text-xs font-medium uppercase tracking-wide text-slate-500">Languages</dt>
+              <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">
+                <Languages aria-hidden="true" className="size-5 text-[#CA9C3A]" />
+                <span className="mt-4 block">Languages</span>
+              </dt>
               <dd className="mt-1 text-sm font-semibold text-[#001B50]">{agent.languages.join(", ")}</dd>
             </div>
             <div className="rounded-xl border border-slate-200 bg-[#F7F9FC] p-4">
-              <Sparkles aria-hidden="true" className="size-5 text-[#CA9C3A]" />
-              <dt className="mt-4 text-xs font-medium uppercase tracking-wide text-slate-500">Active listings</dt>
+              <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">
+                <Sparkles aria-hidden="true" className="size-5 text-[#CA9C3A]" />
+                <span className="mt-4 block">Active listings</span>
+              </dt>
               <dd className="mt-1 font-semibold text-[#001B50]">{listings.length}</dd>
             </div>
           </dl>
@@ -181,6 +187,6 @@ export function AgentProfile({ agent, listings }: AgentProfileProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(profileStructuredData).replace(/</g, "\\u003c") }}
         type="application/ld+json"
       />
-    </main>
+    </div>
   );
 }

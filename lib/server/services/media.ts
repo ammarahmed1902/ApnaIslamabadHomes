@@ -183,7 +183,7 @@ export async function stageSubmissionImages(
   const expired = await database
     .prepare(
       `SELECT object_key AS objectKey FROM submission_uploads
-       WHERE claimed_submission_id IS NULL AND expires_at <= ? LIMIT 20`,
+       WHERE expires_at <= ? ORDER BY expires_at ASC LIMIT 20`,
     )
     .bind(nowInSeconds)
     .all<{ objectKey: string }>();

@@ -13,6 +13,9 @@ const supportedKeys: Array<keyof PropertySearchParams> = [
   "maxPrice",
   "beds",
   "baths",
+  "minArea",
+  "maxArea",
+  "areaUnit",
   "verified",
   "featured",
   "propertyId",
@@ -35,4 +38,3 @@ export function normalizePropertySearchParams(
 
   return params;
 }
-

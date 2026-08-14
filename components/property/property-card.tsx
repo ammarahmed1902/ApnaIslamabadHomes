@@ -30,7 +30,7 @@ export function PropertyCard({ property, priority = false }: PropertyCardProps) 
       <div className="relative aspect-[4/3] overflow-hidden bg-[#EAF2FF]">
         <Link
           href={href}
-          aria-label={`View ${property.title}`}
+          aria-label={`View ${property.title} in ${property.location}`}
           className="absolute inset-0 focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-white"
         >
           <PropertyImage
@@ -90,22 +90,28 @@ export function PropertyCard({ property, priority = false }: PropertyCardProps) 
         <dl className="mt-5 flex flex-wrap gap-x-4 gap-y-2 border-y border-[#E4E7EC] py-3 text-sm text-[#475467]">
           {property.bedrooms !== undefined ? (
             <div className="flex items-center gap-1.5">
-              <BedDouble aria-hidden="true" className="size-4 text-[#0044A1]" />
               <dt className="sr-only">Bedrooms</dt>
-              <dd>{property.bedrooms} beds</dd>
+              <dd className="flex items-center gap-1.5">
+                <BedDouble aria-hidden="true" className="size-4 text-[#0044A1]" />
+                {property.bedrooms} {property.bedrooms === 1 ? "bed" : "beds"}
+              </dd>
             </div>
           ) : null}
           {property.bathrooms !== undefined ? (
             <div className="flex items-center gap-1.5">
-              <Bath aria-hidden="true" className="size-4 text-[#0044A1]" />
               <dt className="sr-only">Bathrooms</dt>
-              <dd>{property.bathrooms} baths</dd>
+              <dd className="flex items-center gap-1.5">
+                <Bath aria-hidden="true" className="size-4 text-[#0044A1]" />
+                {property.bathrooms} {property.bathrooms === 1 ? "bath" : "baths"}
+              </dd>
             </div>
           ) : null}
           <div className="flex items-center gap-1.5">
-            <Maximize2 aria-hidden="true" className="size-4 text-[#0044A1]" />
             <dt className="sr-only">Area</dt>
-            <dd>{formatArea(property.area, property.areaUnit)}</dd>
+            <dd className="flex items-center gap-1.5">
+              <Maximize2 aria-hidden="true" className="size-4 text-[#0044A1]" />
+              {formatArea(property.area, property.areaUnit)}
+            </dd>
           </div>
         </dl>
 

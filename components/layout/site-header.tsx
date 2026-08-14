@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, MessageCircle, Phone, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { primaryNavigation, siteSettings } from "@/lib/site-settings";
 
 function isActive(pathname: string, href: string) {
@@ -16,6 +16,8 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileNavigationRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -25,9 +27,62 @@ export function SiteHeader() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const backgroundRegions = [
+      document.getElementById("main-content"),
+      document.querySelector<HTMLElement>("footer"),
+    ].filter((region): region is HTMLElement => Boolean(region));
+    const existingInertState = backgroundRegions.map((region) => region.hasAttribute("inert"));
+
+    document.body.style.overflow = "hidden";
+    backgroundRegions.forEach((region) => region.setAttribute("inert", ""));
+
+    const panel = mobileNavigationRef.current;
+    const menuButton = menuButtonRef.current;
+    const firstLink = panel?.querySelector<HTMLElement>("a[href]");
+    const focusFrame = requestAnimationFrame(() => firstLink?.focus());
+
+    function getFocusableElements() {
+      const panelElements = Array.from(
+        panel?.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ) ?? [],
+      );
+      return menuButton ? [menuButton, ...panelElements] : panelElements;
+    }
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setOpen(false);
+        return;
+      }
+      if (event.key !== "Tab") return;
+
+      const focusable = getFocusableElements();
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+
+    document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = "";
+      cancelAnimationFrame(focusFrame);
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      backgroundRegions.forEach((region, index) => {
+        if (!existingInertState[index]) region.removeAttribute("inert");
+      });
+      requestAnimationFrame(() => menuButton?.focus());
     };
   }, [open]);
 
@@ -65,6 +120,7 @@ export function SiteHeader() {
         </Link>
 
         <button
+          ref={menuButtonRef}
           type="button"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
@@ -77,8 +133,16 @@ export function SiteHeader() {
       </div>
 
       {open ? (
-        <div id="mobile-navigation" className="fixed inset-x-0 top-[77px] h-[calc(100dvh-77px)] overflow-y-auto bg-white lg:hidden">
+        <div
+          ref={mobileNavigationRef}
+          id="mobile-navigation"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="mobile-navigation-title"
+          className="fixed inset-x-0 top-[77px] h-[calc(100dvh-77px)] overflow-y-auto bg-white lg:hidden"
+        >
           <nav className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-6" aria-label="Mobile navigation">
+            <h2 id="mobile-navigation-title" className="sr-only">Site menu</h2>
             {primaryNavigation.map((item) => (
               <Link
                 key={item.href}

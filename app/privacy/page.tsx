@@ -78,7 +78,7 @@ const sections = [
 
 export default function PrivacyPage() {
   return (
-    <main className="bg-[#F7F9FC] text-slate-900">
+    <div className="bg-[#F7F9FC] text-slate-900">
       <section className="border-b border-blue-100 bg-white">
         <div className="mx-auto w-full max-w-5xl px-4 pb-12 pt-7 sm:px-6 sm:pb-16 lg:px-8">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Privacy policy" }]} />
@@ -127,6 +127,6 @@ export default function PrivacyPage() {
           </div>
         </article>
       </div>
-    </main>
+    </div>
   );
 }

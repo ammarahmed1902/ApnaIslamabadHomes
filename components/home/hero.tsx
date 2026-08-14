@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, BadgeCheck, MapPinned, Search, ShieldCheck } from "lucide-react";
 import { locations } from "@/lib/data";
 
-const heroImage = "https://upload.wikimedia.org/wikipedia/commons/5/5e/Faisal_Mosque_Front_Sunset.jpg";
+const heroImage = "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Faisal_Mosque_Front_Sunset.jpg/1920px-Faisal_Mosque_Front_Sunset.jpg";
 
 export function HomeHero() {
   return (
@@ -96,4 +96,3 @@ export function HomeHero() {
     </section>
   );
 }
-

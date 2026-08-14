@@ -62,7 +62,7 @@ export function ProjectDetails({ project, relatedProjects }: ProjectDetailsProps
   };
 
   return (
-    <main className="bg-[#F7F9FC] text-slate-900">
+    <div className="bg-[#F7F9FC] text-slate-900">
       <div className="mx-auto w-full max-w-7xl px-4 pb-5 pt-7 sm:px-6 lg:px-8">
         <Breadcrumbs
           items={[
@@ -330,6 +330,6 @@ export function ProjectDetails({ project, relatedProjects }: ProjectDetailsProps
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData).replace(/</g, "\\u003c") }}
         type="application/ld+json"
       />
-    </main>
+    </div>
   );
 }

@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
-import { useState } from "react";
+import { cloneElement, isValidElement, useState, type ReactElement, type ReactNode } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
@@ -72,19 +72,26 @@ export function ContactForm({
   return (
     <form onSubmit={handleSubmit(submit)} noValidate className="space-y-5">
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Full name" error={errors.name?.message} required><input {...register("name")} className={fieldClass} autoComplete="name" /></Field>
-        <Field label="Email address" error={errors.email?.message} required><input {...register("email")} className={fieldClass} type="email" autoComplete="email" /></Field>
-        <Field label="Phone number" hint="Optional"><input {...register("phone")} className={fieldClass} type="tel" autoComplete="tel" /></Field>
-        <Field label="Property ID" hint="Optional" error={errors.propertyId?.message}><input {...register("propertyId")} className={fieldClass} /></Field>
+        <Field id="contact-name" label="Full name" error={errors.name?.message} required><input {...register("name")} className={fieldClass} autoComplete="name" /></Field>
+        <Field id="contact-email" label="Email address" error={errors.email?.message} required><input {...register("email")} className={fieldClass} type="email" autoComplete="email" /></Field>
+        <Field id="contact-phone" label="Phone number" hint="Optional"><input {...register("phone")} className={fieldClass} type="tel" autoComplete="tel" /></Field>
+        <Field id="contact-property-id" label="Property ID" hint="Optional" error={errors.propertyId?.message}><input {...register("propertyId")} className={fieldClass} /></Field>
       </div>
-      <Field label="What can we help with?" error={errors.subject?.message} required><input {...register("subject")} className={fieldClass} /></Field>
-      <Field label="Your message" error={errors.message?.message} required><textarea {...register("message")} className={`${fieldClass} min-h-36 py-3`} placeholder="Share your preferred location, budget, timing, or the property you are asking about." /></Field>
+      <Field id="contact-subject" label="What can we help with?" error={errors.subject?.message} required><input {...register("subject")} className={fieldClass} /></Field>
+      <Field id="contact-message" label="Your message" error={errors.message?.message} required><textarea {...register("message")} className={`${fieldClass} min-h-36 py-3`} placeholder="Share your preferred location, budget, timing, or the property you are asking about." /></Field>
       <div className="hidden" aria-hidden="true"><label>Website<input {...register("website")} tabIndex={-1} autoComplete="off" /></label></div>
       <label className="flex items-start gap-3 text-sm leading-6 text-slate-600">
-        <input {...register("consent")} type="checkbox" className="mt-1 size-4 rounded border-slate-300 accent-[#0044A1]" />
+        <input
+          {...register("consent")}
+          id="contact-consent"
+          type="checkbox"
+          aria-invalid={errors.consent ? true : undefined}
+          aria-describedby={errors.consent ? "contact-consent-error" : undefined}
+          className="mt-1 size-4 rounded border-slate-300 accent-[#0044A1]"
+        />
         <span>I agree that Apna Islamabad Homes may use these details to respond to my enquiry.</span>
       </label>
-      {errors.consent?.message ? <p className="text-sm font-medium text-rose-700">{errors.consent.message}</p> : null}
+      {errors.consent?.message ? <p id="contact-consent-error" className="text-sm font-medium text-rose-700">{errors.consent.message}</p> : null}
       {serverError ? <p className="rounded-lg bg-rose-50 p-3 text-sm font-medium text-rose-700" role="alert">{serverError}</p> : null}
       <button type="submit" disabled={isSubmitting} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#0044A1] px-6 text-sm font-extrabold text-white transition hover:bg-[#003785] disabled:cursor-wait disabled:opacity-70 sm:w-auto">
         {isSubmitting ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Send className="size-4" aria-hidden="true" />}
@@ -94,12 +101,27 @@ export function ContactForm({
   );
 }
 
-function Field({ label, hint, error, required, children }: { label: string; hint?: string; error?: string; required?: boolean; children: React.ReactNode }) {
+type FieldControlProps = {
+  id?: string;
+  "aria-invalid"?: true;
+  "aria-describedby"?: string;
+};
+
+function Field({ id, label, hint, error, required, children }: { id: string; label: string; hint?: string; error?: string; required?: boolean; children: ReactNode }) {
+  const errorId = `${id}-error`;
+  const control = isValidElement(children)
+    ? cloneElement(children as ReactElement<FieldControlProps>, {
+        id,
+        "aria-invalid": error ? true : undefined,
+        "aria-describedby": error ? errorId : undefined,
+      })
+    : children;
+
   return (
-    <label className="block text-sm font-bold text-[#101828]">
+    <label htmlFor={id} className="block text-sm font-bold text-[#101828]">
       <span>{label}{required ? <span className="text-rose-700"> *</span> : null}{hint ? <span className="ml-2 font-normal text-slate-500">{hint}</span> : null}</span>
-      {children}
-      {error ? <span className="mt-1.5 block text-xs font-medium text-rose-700">{error}</span> : null}
+      {control}
+      {error ? <span id={errorId} className="mt-1.5 block text-xs font-medium text-rose-700">{error}</span> : null}
     </label>
   );
 }

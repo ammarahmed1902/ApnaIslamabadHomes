@@ -22,6 +22,16 @@ async function existingReference(
   id: string | undefined,
 ): Promise<string | null> {
   if (!id) return null;
+  if (table === "properties") {
+    const row = await database
+      .prepare(
+        `SELECT id FROM properties
+         WHERE (id = ? OR property_code = ?) AND deleted_at IS NULL`,
+      )
+      .bind(id, id)
+      .first<{ id: string }>();
+    return row?.id ?? null;
+  }
   const row = await database
     .prepare(`SELECT id FROM ${table} WHERE id = ? AND deleted_at IS NULL`)
     .bind(id)
@@ -218,30 +228,18 @@ export async function subscribeToNewsletter(
         id, email, name, status, consented_at, created_at, updated_at
       ) VALUES (?, ?, ?, 'ACTIVE', ?, ?, ?)
       ON CONFLICT(email) DO UPDATE SET
-        name = COALESCE(excluded.name, newsletter_subscribers.name),
-        status = 'ACTIVE', consented_at = excluded.consented_at,
-        unsubscribed_at = NULL, updated_at = excluded.updated_at`,
+        name = CASE
+          WHEN newsletter_subscribers.status = 'ACTIVE'
+          THEN COALESCE(excluded.name, newsletter_subscribers.name)
+          ELSE newsletter_subscribers.name
+        END,
+        updated_at = CASE
+          WHEN newsletter_subscribers.status = 'ACTIVE'
+          THEN excluded.updated_at
+          ELSE newsletter_subscribers.updated_at
+        END`,
     )
     .bind(id, input.email, input.name ?? null, now, now, now)
-    .run();
-  return database
-    .prepare("SELECT id, email, status FROM newsletter_subscribers WHERE email = ?")
-    .bind(input.email)
-    .first();
-}
-
-export async function unsubscribeFromNewsletter(
-  database: D1Database,
-  email: string,
-) {
-  const now = new Date().toISOString();
-  await database
-    .prepare(
-      `UPDATE newsletter_subscribers
-       SET status = 'UNSUBSCRIBED', unsubscribed_at = ?, updated_at = ?
-       WHERE email = ?`,
-    )
-    .bind(now, now, email)
     .run();
 }
 

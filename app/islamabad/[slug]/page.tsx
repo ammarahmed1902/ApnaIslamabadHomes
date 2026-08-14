@@ -132,7 +132,7 @@ export default async function LocationPage({ params }: LocationPageProps) {
   };
 
   return (
-    <main className="bg-[#F7F9FC] text-slate-900">
+    <div className="bg-[#F7F9FC] text-slate-900">
       <div className="mx-auto w-full max-w-7xl px-4 pb-5 pt-7 sm:px-6 lg:px-8">
         <Breadcrumbs
           items={[
@@ -253,7 +253,7 @@ export default async function LocationPage({ params }: LocationPageProps) {
             <ul className="mt-6 space-y-3">
               {popularTypes.map((type) => (
                 <li key={type}>
-                  <Link className="flex items-center justify-between rounded-xl border border-white/15 bg-white/[0.06] px-4 py-3 text-sm font-semibold transition hover:bg-white/10" href={`/properties?location=${encodeURIComponent(location.name)}&type=${type.toLowerCase()}`}>
+                  <Link className="flex items-center justify-between rounded-xl border border-white/15 bg-white/[0.06] px-4 py-3 text-sm font-semibold transition hover:bg-white/10" href={`/properties?location=${encodeURIComponent(location.name)}&type=${type}`}>
                     {propertyTypeLabel(type)} <ArrowRight aria-hidden="true" className="size-4" />
                   </Link>
                 </li>
@@ -311,6 +311,6 @@ export default async function LocationPage({ params }: LocationPageProps) {
       </section>
 
       <script dangerouslySetInnerHTML={{ __html: JSON.stringify(placeStructuredData).replace(/</g, "\\u003c") }} type="application/ld+json" />
-    </main>
+    </div>
   );
 }

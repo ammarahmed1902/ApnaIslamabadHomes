@@ -7,8 +7,8 @@ import type {
   Testimonial,
 } from "./domain";
 
-const image = (id: string, width = 1400) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=84`;
+const image = (id: string, width = 1200) =>
+  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=76`;
 
 export const agents: Agent[] = [
   {

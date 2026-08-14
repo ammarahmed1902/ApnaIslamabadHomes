@@ -39,7 +39,9 @@ const rawPropertySubmissionSchema = z
     phone: phoneSchema.optional(),
     contactEmail: emailSchema.optional(),
     email: emailSchema.optional(),
-    consent: z.literal(true).default(true),
+    consent: z.literal(true, {
+      error: "Please confirm that the property details are accurate.",
+    }),
     imageKeys: z
       .array(
         z

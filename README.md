@@ -21,6 +21,8 @@ The implementation uses the user-selected OpenAI Sites delivery path: Vinext (th
 
 Public reads are server-rendered from a typed Islamabad catalogue. During D1 initialization that catalogue is seeded into the managed database with stable IDs, so favorites and admin inventory use real foreign-key-backed records. User-generated records are always persisted to D1. Media bytes live in R2; searchable media metadata lives in D1.
 
+This is not yet a complete CMS publishing loop: public property, project, agent, and article pages still read the typed catalogue rather than D1. Back-office changes therefore do not appear on the public site until the public data adapter is connected. Most non-property admin sections are currently operational views rather than complete create/edit workflows. Treat both gaps as release blockers for a business-managed launch.
+
 Write flow:
 
 ```text
@@ -114,7 +116,7 @@ npm test
 npm run build
 ```
 
-Tests cover Pakistani price/area formatting, shared property search behavior, pagination bounds, property-ID lookup, spam honeypot validation, and public submission normalization.
+Tests cover Pakistani price/area formatting, shared property search behavior, pagination bounds, property-ID lookup, newsletter state rules, lead persistence, streamed request-size enforcement, media authorization, rate limiting, spam honeypot validation, and public submission normalization.
 
 ## Deployment
 
@@ -138,7 +140,7 @@ The original product brief also describes a separate conventional Vercel/Postgre
 2. Deploy the site privately.
 3. Sign in through the Sites-managed ChatGPT flow.
 4. Visit `/admin` to initialize the identity and role.
-5. Confirm live D1 counts, create a draft property, review it, then publish.
+5. Confirm live D1 counts and role enforcement. Do not rely on the admin property form for public publishing until the public catalogue reads from D1.
 6. Supply and verify the public contact/site settings before changing access or attaching a custom domain.
 
 ## Media rules

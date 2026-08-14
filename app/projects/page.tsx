@@ -18,7 +18,7 @@ export default function ProjectsPage() {
   const featuredProjects = projects.filter((project) => project.featured);
 
   return (
-    <main className="bg-[#F7F9FC] text-slate-900">
+    <div className="bg-[#F7F9FC] text-slate-900">
       <section className="relative overflow-hidden bg-[#001B50] py-16 text-white sm:py-20 lg:py-24">
         <div className="absolute -right-32 -top-32 size-96 rounded-full border border-white/10" />
         <div className="absolute -bottom-40 right-20 size-80 rounded-full bg-[#0044A1]/30 blur-3xl" />
@@ -102,6 +102,6 @@ export default function ProjectsPage() {
           </Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
