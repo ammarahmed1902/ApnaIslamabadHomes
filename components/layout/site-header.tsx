@@ -145,7 +145,7 @@ export function BrandMark({ inverse = false }: { inverse?: boolean }) {
   return (
     <Link
       href="/"
-      className="relative block h-24 w-40 shrink-0 overflow-hidden rounded-xl bg-white shadow-[0_10px_30px_rgba(0,0,0,0.18)] ring-1 ring-white/20 transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EBCB85]"
+      className="relative block h-24 w-40 shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-transform hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0044A1]"
       aria-label="Apna Islamabad Homes — home"
     >
       <Image
