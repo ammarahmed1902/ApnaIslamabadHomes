@@ -1,0 +1,146 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, Phone, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { primaryNavigation, siteSettings } from "@/lib/site-settings";
+
+function isActive(pathname: string, href: string) {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+export function SiteHeader() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  return (
+    <header
+      className={`sticky top-0 z-50 border-b bg-white/95 backdrop-blur transition-shadow ${
+        scrolled ? "border-slate-200 shadow-[0_8px_30px_rgba(0,27,80,0.08)]" : "border-slate-100"
+      }`}
+    >
+      <div className="mx-auto flex h-[76px] w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <BrandMark />
+
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
+          {primaryNavigation.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={isActive(pathname, item.href) ? "page" : undefined}
+              className={`rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
+                isActive(pathname, item.href)
+                  ? "bg-blue-50 text-[#0044A1]"
+                  : "text-slate-700 hover:bg-slate-50 hover:text-[#0044A1]"
+              }`}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        <Link
+          href="/list-your-property"
+          className="hidden rounded-lg bg-[#0044A1] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#003785] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0044A1] lg:inline-flex"
+        >
+          List Your Property
+        </Link>
+
+        <button
+          type="button"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
+          onClick={() => setOpen((value) => !value)}
+          className="grid size-11 place-items-center rounded-lg border border-slate-200 text-[#001B50] hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0044A1] lg:hidden"
+        >
+          {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
+        </button>
+      </div>
+
+      {open ? (
+        <div id="mobile-navigation" className="fixed inset-x-0 top-[77px] h-[calc(100dvh-77px)] overflow-y-auto bg-white lg:hidden">
+          <nav className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-6" aria-label="Mobile navigation">
+            {primaryNavigation.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={isActive(pathname, item.href) ? "page" : undefined}
+                onClick={() => setOpen(false)}
+                className={`rounded-lg px-4 py-3.5 text-base font-semibold ${
+                  isActive(pathname, item.href)
+                    ? "bg-blue-50 text-[#0044A1]"
+                    : "text-slate-800 hover:bg-slate-50"
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+            <Link
+              href="/list-your-property"
+              onClick={() => setOpen(false)}
+              className="mt-4 rounded-lg bg-[#0044A1] px-5 py-4 text-center font-bold text-white"
+            >
+              List Your Property
+            </Link>
+            <div className="mt-6 border-t border-slate-200 pt-6">
+              {siteSettings.phone ? (
+                <a className="flex items-center gap-3 font-semibold text-[#001B50]" href={`tel:${siteSettings.phone}`}>
+                  <Phone className="size-5 text-[#0044A1]" aria-hidden="true" />
+                  {siteSettings.phone}
+                </a>
+              ) : (
+                <Link className="font-semibold text-[#0044A1]" href="/contact">
+                  Speak with our property team
+                </Link>
+              )}
+              <p className="mt-2 text-sm leading-6 text-slate-500">Advice for buying, renting, selling, and investing in Islamabad.</p>
+            </div>
+          </nav>
+        </div>
+      ) : null}
+    </header>
+  );
+}
+
+export function BrandMark({ inverse = false }: { inverse?: boolean }) {
+  return (
+    <Link href="/" className="group flex items-center gap-3" aria-label="Apna Islamabad Homes — home">
+      <span
+        aria-hidden="true"
+        className={`grid size-10 place-items-center rounded-lg border text-xs font-black tracking-[-0.04em] ${
+          inverse
+            ? "border-white/25 bg-white text-[#001B50]"
+            : "border-[#0044A1]/15 bg-[#0044A1] text-white shadow-sm"
+        }`}
+      >
+        AIH
+      </span>
+      <span className="leading-none">
+        <span className={`block text-[15px] font-extrabold tracking-[-0.02em] ${inverse ? "text-white" : "text-[#001B50]"}`}>
+          Apna Islamabad
+        </span>
+        <span className={`mt-1 block text-[11px] font-bold uppercase tracking-[0.22em] ${inverse ? "text-blue-100" : "text-[#0044A1]"}`}>
+          Homes
+        </span>
+      </span>
+    </Link>
+  );
+}
