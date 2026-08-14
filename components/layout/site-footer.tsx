@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Globe2, Mail, MapPin, Phone } from "lucide-react";
+import { Clock3, Globe2, Mail, MapPin, Phone } from "lucide-react";
 import { NewsletterForm } from "@/components/forms/newsletter-form";
 import { locations } from "@/lib/data";
 import { siteSettings } from "@/lib/site-settings";
@@ -55,16 +55,17 @@ export function SiteFooter() {
             </p>
             <div className="mt-6 space-y-3 text-sm text-blue-100/85">
               {siteSettings.officeAddress ? (
-                <p className="flex items-start gap-3"><MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />{siteSettings.officeAddress}</p>
+                <a className="flex items-start gap-3 hover:text-white" href={siteSettings.mapUrl} target="_blank" rel="noreferrer"><MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />{siteSettings.officeAddress}</a>
               ) : null}
               {siteSettings.phone ? (
-                <a className="flex items-center gap-3 hover:text-white" href={`tel:${siteSettings.phone}`}><Phone className="size-4" aria-hidden="true" />{siteSettings.phone}</a>
+                <a className="flex items-center gap-3 hover:text-white" href={siteSettings.phoneHref}><Phone className="size-4" aria-hidden="true" />{siteSettings.phone}</a>
               ) : null}
               {siteSettings.email ? (
                 <a className="flex items-center gap-3 hover:text-white" href={`mailto:${siteSettings.email}`}><Mail className="size-4" aria-hidden="true" />{siteSettings.email}</a>
               ) : (
                 <Link className="inline-flex items-center gap-3 hover:text-white" href="/contact"><Mail className="size-4" aria-hidden="true" />Send a secure enquiry</Link>
               )}
+              <p className="flex items-center gap-3"><Clock3 className="size-4" aria-hidden="true" />{siteSettings.officeHours}</p>
             </div>
             <div className="mt-7 flex gap-2">
               {socials.filter(([href]) => href).map(([href, label]) => (

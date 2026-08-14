@@ -15,10 +15,11 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   const propertyId = typeof query.propertyId === "string" ? query.propertyId : "";
   const subject = typeof query.subject === "string" ? query.subject : propertyId ? `Enquiry about ${propertyId}` : "Property guidance";
   const contactItems = [
-    siteSettings.phone ? { icon: Phone, label: "Phone", value: siteSettings.phone, href: `tel:${siteSettings.phone}` } : null,
+    siteSettings.phone ? { icon: Phone, label: "Phone", value: siteSettings.phone, href: siteSettings.phoneHref } : null,
     siteSettings.whatsapp ? { icon: MessageCircle, label: "WhatsApp", value: "Start a WhatsApp conversation", href: `https://wa.me/${siteSettings.whatsapp.replace(/\D/g, "")}` } : null,
     siteSettings.email ? { icon: Mail, label: "Email", value: siteSettings.email, href: `mailto:${siteSettings.email}` } : null,
-    siteSettings.officeAddress ? { icon: MapPinned, label: "Office", value: siteSettings.officeAddress, href: undefined } : null,
+    siteSettings.officeAddress ? { icon: MapPinned, label: "Office", value: siteSettings.officeAddress, href: siteSettings.mapUrl } : null,
+    { icon: Clock3, label: "Office hours", value: siteSettings.officeHours, href: undefined },
   ].filter(Boolean) as { icon: typeof Phone; label: string; value: string; href?: string }[];
 
   return (
@@ -47,7 +48,36 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
           <div className="mt-7"><ContactForm defaultSubject={subject} defaultPropertyId={propertyId} /></div>
         </div>
       </section>
+
+      <section className="border-t border-slate-200 bg-white">
+        <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[0.78fr_1.22fr] lg:items-stretch lg:px-8 lg:py-20">
+          <div className="flex flex-col justify-center">
+            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#0044A1]">Visit Us</p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.035em] text-[#001B50] sm:text-4xl">Our Islamabad Office</h2>
+            <p className="mt-5 max-w-xl text-base leading-7 text-slate-600">Walk into our World Trade Center office for a private consultation over espresso.</p>
+
+            <dl className="mt-8 space-y-5">
+              <div className="flex gap-4"><MapPinned className="mt-1 size-5 shrink-0 text-[#0044A1]" aria-hidden="true" /><div><dt className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">Address</dt><dd className="mt-1 font-bold leading-6 text-[#001B50]">{siteSettings.officeAddress}</dd></div></div>
+              <div className="flex gap-4"><Phone className="mt-1 size-5 shrink-0 text-[#0044A1]" aria-hidden="true" /><div><dt className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">Call</dt><dd className="mt-1"><a className="font-bold text-[#001B50] hover:text-[#0044A1]" href={siteSettings.phoneHref}>{siteSettings.phone}</a></dd></div></div>
+              <div className="flex gap-4"><Mail className="mt-1 size-5 shrink-0 text-[#0044A1]" aria-hidden="true" /><div><dt className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">Email</dt><dd className="mt-1"><a className="font-bold text-[#001B50] hover:text-[#0044A1]" href={`mailto:${siteSettings.email}`}>{siteSettings.email}</a></dd></div></div>
+              <div className="flex gap-4"><Clock3 className="mt-1 size-5 shrink-0 text-[#0044A1]" aria-hidden="true" /><div><dt className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">Opening hours</dt><dd className="mt-1 font-bold text-[#001B50]">{siteSettings.officeHours}</dd></div></div>
+            </dl>
+
+            <a className="mt-8 inline-flex w-fit items-center justify-center rounded-lg bg-[#0044A1] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#003785] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0044A1]" href={siteSettings.mapUrl} target="_blank" rel="noreferrer">Get directions</a>
+          </div>
+
+          <div className="min-h-[360px] overflow-hidden rounded-2xl border border-slate-200 bg-[#EAF2FF] shadow-sm lg:min-h-[480px]">
+            <iframe
+              title="Map showing Apna Islamabad Homes at World Trade Center, DHA Phase 2, Islamabad"
+              src={siteSettings.mapEmbedUrl}
+              className="h-full min-h-[360px] w-full border-0 lg:min-h-[480px]"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
-

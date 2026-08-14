@@ -103,7 +103,7 @@ export function SiteHeader() {
             </Link>
             <div className="mt-6 border-t border-slate-200 pt-6">
               {siteSettings.phone ? (
-                <a className="flex items-center gap-3 font-semibold text-[#001B50]" href={`tel:${siteSettings.phone}`}>
+                <a className="flex items-center gap-3 font-semibold text-[#001B50]" href={siteSettings.phoneHref}>
                   <Phone className="size-5 text-[#0044A1]" aria-hidden="true" />
                   {siteSettings.phone}
                 </a>

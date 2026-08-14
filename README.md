@@ -65,7 +65,7 @@ On Windows, copy `.env.example` to `.env.local` with your normal file manager or
 
 All supported keys are documented in `.env.example`.
 
-Public contact and social values intentionally default to blank. The UI omits WhatsApp, phone, email, office, and social actions until the business owner supplies verified values; the application never invents production contact details.
+The verified Islamabad office, phone, email, and opening hours have owner-approved defaults and remain overridable through environment values. WhatsApp and social actions stay hidden until the business owner supplies and verifies those separate details; the application never assumes that a call number is also a WhatsApp number.
 
 For the first administrator, set:
 

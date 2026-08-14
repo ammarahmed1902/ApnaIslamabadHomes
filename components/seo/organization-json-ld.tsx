@@ -15,6 +15,8 @@ export function OrganizationJsonLd() {
     },
     ...(siteSettings.phone ? { telephone: siteSettings.phone } : {}),
     ...(siteSettings.email ? { email: siteSettings.email } : {}),
+    openingHours: siteSettings.openingHoursStructured,
+    hasMap: siteSettings.mapUrl,
     ...(siteSettings.officeAddress
       ? {
           address: {
@@ -30,4 +32,3 @@ export function OrganizationJsonLd() {
 
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
 }
-

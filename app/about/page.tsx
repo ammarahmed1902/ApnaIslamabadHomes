@@ -32,6 +32,8 @@ export default function AboutPage() {
     ],
     ...(siteSettings.phone ? { telephone: siteSettings.phone } : {}),
     ...(siteSettings.email ? { email: siteSettings.email } : {}),
+    openingHours: siteSettings.openingHoursStructured,
+    hasMap: siteSettings.mapUrl,
     ...(siteSettings.officeAddress
       ? { address: { "@type": "PostalAddress", streetAddress: siteSettings.officeAddress } }
       : {}),
