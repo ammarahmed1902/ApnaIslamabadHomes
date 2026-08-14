@@ -16,7 +16,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   const subject = typeof query.subject === "string" ? query.subject : propertyId ? `Enquiry about ${propertyId}` : "Property guidance";
   const contactItems = [
     siteSettings.phone ? { icon: Phone, label: "Phone", value: siteSettings.phone, href: siteSettings.phoneHref } : null,
-    siteSettings.whatsapp ? { icon: MessageCircle, label: "WhatsApp", value: "Start a WhatsApp conversation", href: `https://wa.me/${siteSettings.whatsapp.replace(/\D/g, "")}` } : null,
+    siteSettings.whatsapp ? { icon: MessageCircle, label: "WhatsApp", value: "Start a WhatsApp conversation", href: siteSettings.whatsappUrl } : null,
     siteSettings.email ? { icon: Mail, label: "Email", value: siteSettings.email, href: `mailto:${siteSettings.email}` } : null,
     siteSettings.officeAddress ? { icon: MapPinned, label: "Office", value: siteSettings.officeAddress, href: siteSettings.mapUrl } : null,
     { icon: Clock3, label: "Office hours", value: siteSettings.officeHours, href: undefined },

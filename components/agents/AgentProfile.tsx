@@ -15,6 +15,7 @@ import { PropertyCard } from "@/components/property/property-card";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import type { Agent, Property } from "@/lib/domain";
 import { siteSettings } from "@/lib/site-settings";
+import { createWhatsAppUrl } from "@/lib/whatsapp";
 
 interface AgentProfileProps {
   agent: Agent;
@@ -24,12 +25,9 @@ interface AgentProfileProps {
 export function AgentProfile({ agent, listings }: AgentProfileProps) {
   const phoneHref = siteSettings.phone ? `tel:${siteSettings.phone.replace(/\s/g, "")}` : null;
   const emailHref = siteSettings.email ? `mailto:${siteSettings.email}` : null;
-  const whatsappNumber = siteSettings.whatsapp.replace(/\D/g, "");
-  const whatsappHref = whatsappNumber
-    ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-        `Hello ${siteSettings.name}, I would like to speak with ${agent.name} about property in Islamabad.`,
-      )}`
-    : null;
+  const whatsappHref = createWhatsAppUrl(
+    `${siteSettings.whatsappMessage.trimEnd()}\n\nI would like to speak with ${agent.name} about property in Islamabad.`,
+  );
 
   const profileStructuredData = {
     "@context": "https://schema.org",

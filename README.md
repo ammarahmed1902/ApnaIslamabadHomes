@@ -65,7 +65,7 @@ On Windows, copy `.env.example` to `.env.local` with your normal file manager or
 
 All supported keys are documented in `.env.example`.
 
-The verified Islamabad office, phone, email, and opening hours have owner-approved defaults and remain overridable through environment values. WhatsApp and social actions stay hidden until the business owner supplies and verifies those separate details; the application never assumes that a call number is also a WhatsApp number.
+The verified Islamabad office, phone, email, opening hours, WhatsApp number, and owner-approved opening message have defaults and remain overridable through environment values. Social actions stay hidden until the business owner supplies and verifies those separate details.
 
 For the first administrator, set:
 

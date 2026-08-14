@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, Phone, X } from "lucide-react";
+import { Menu, MessageCircle, Phone, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { primaryNavigation, siteSettings } from "@/lib/site-settings";
 
@@ -112,6 +112,10 @@ export function SiteHeader() {
                   Speak with our property team
                 </Link>
               )}
+              <a className="mt-4 flex items-center gap-3 font-semibold text-emerald-700" href={siteSettings.whatsappUrl} target="_blank" rel="noreferrer">
+                <MessageCircle className="size-5 text-emerald-600" aria-hidden="true" />
+                WhatsApp our property team
+              </a>
               <p className="mt-2 text-sm leading-6 text-slate-500">Advice for buying, renting, selling, and investing in Islamabad.</p>
             </div>
           </nav>

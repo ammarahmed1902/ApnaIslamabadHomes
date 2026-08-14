@@ -7,6 +7,11 @@ const email =
   "info@apnaislamabadhomes.com";
 const officeHours =
   process.env.NEXT_PUBLIC_OFFICE_HOURS?.trim() || "Mon–Sat · 9 AM – 7 PM";
+const whatsapp =
+  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || "923302748777";
+const whatsappMessage =
+  process.env.NEXT_PUBLIC_WHATSAPP_MESSAGE ||
+  "Hi! I’m interested in a property listed on Apna Islamabad Homes. Could you please share more details?\n";
 const mapQuery = encodeURIComponent(officeAddress);
 
 export const siteSettings = {
@@ -20,7 +25,9 @@ export const siteSettings = {
   openingHoursStructured: "Mo-Sa 09:00-19:00",
   phone,
   phoneHref: `tel:${phone.replace(/[^+\d]/g, "")}`,
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "",
+  whatsapp,
+  whatsappMessage,
+  whatsappUrl: `https://api.whatsapp.com/send?phone=${whatsapp.replace(/\D/g, "")}&text=${encodeURIComponent(whatsappMessage)}`,
   email,
   mapUrl: `https://www.google.com/maps/search/?api=1&query=${mapQuery}`,
   mapEmbedUrl: `https://www.google.com/maps?q=${mapQuery}&output=embed`,

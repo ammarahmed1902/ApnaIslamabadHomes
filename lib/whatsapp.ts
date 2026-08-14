@@ -1,12 +1,16 @@
 import { siteSettings } from "./site-settings";
 import type { Property } from "./domain";
 
-export function propertyWhatsAppUrl(property: Property, origin: string): string | null {
+export function createWhatsAppUrl(message = siteSettings.whatsappMessage): string | null {
   const number = siteSettings.whatsapp.replace(/\D/g, "");
   if (!number) return null;
 
+  return `https://api.whatsapp.com/send?phone=${number}&text=${encodeURIComponent(message)}`;
+}
+
+export function propertyWhatsAppUrl(property: Property, origin: string): string | null {
   const message = [
-    `Hello ${siteSettings.name},`,
+    siteSettings.whatsappMessage.trimEnd(),
     "",
     "I am interested in:",
     property.title,
@@ -14,6 +18,5 @@ export function propertyWhatsAppUrl(property: Property, origin: string): string 
     `Property Link: ${origin}/property/${property.slug}`,
   ].join("\n");
 
-  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+  return createWhatsAppUrl(message);
 }
-

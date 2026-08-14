@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Clock3, Globe2, Mail, MapPin, Phone } from "lucide-react";
+import { Clock3, Globe2, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { NewsletterForm } from "@/components/forms/newsletter-form";
 import { locations } from "@/lib/data";
 import { siteSettings } from "@/lib/site-settings";
@@ -65,6 +65,7 @@ export function SiteFooter() {
               ) : (
                 <Link className="inline-flex items-center gap-3 hover:text-[#0044A1]" href="/contact"><Mail className="size-4 text-[#0044A1]" aria-hidden="true" />Send a secure enquiry</Link>
               )}
+              <a className="flex items-center gap-3 hover:text-emerald-700" href={siteSettings.whatsappUrl} target="_blank" rel="noreferrer"><MessageCircle className="size-4 text-emerald-600" aria-hidden="true" />WhatsApp our property team</a>
               <p className="flex items-center gap-3"><Clock3 className="size-4 text-[#0044A1]" aria-hidden="true" />{siteSettings.officeHours}</p>
             </div>
             <div className="mt-7 flex gap-2">
