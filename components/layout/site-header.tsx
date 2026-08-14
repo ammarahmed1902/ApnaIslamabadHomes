@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, Phone, X } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -121,23 +122,39 @@ export function SiteHeader() {
 }
 
 export function BrandMark({ inverse = false }: { inverse?: boolean }) {
+  if (!inverse) {
+    return (
+      <Link
+        href="/"
+        className="relative block h-[62px] w-[126px] shrink-0 overflow-hidden rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0044A1]"
+        aria-label="Apna Islamabad Homes — home"
+      >
+        <Image
+          src="/apna-islamabad-homes-logo.svg"
+          alt="Apna Islamabad Homes"
+          width={1254}
+          height={1254}
+          priority
+          unoptimized
+          className="absolute left-0 top-[-30px] h-[126px] w-[126px] max-w-none"
+        />
+      </Link>
+    );
+  }
+
   return (
     <Link href="/" className="group flex items-center gap-3" aria-label="Apna Islamabad Homes — home">
       <span
         aria-hidden="true"
-        className={`grid size-10 place-items-center rounded-lg border text-xs font-black tracking-[-0.04em] ${
-          inverse
-            ? "border-white/25 bg-white text-[#001B50]"
-            : "border-[#0044A1]/15 bg-[#0044A1] text-white shadow-sm"
-        }`}
+        className="grid size-10 place-items-center rounded-lg border border-white/25 bg-white text-xs font-black tracking-[-0.04em] text-[#001B50]"
       >
         AIH
       </span>
       <span className="leading-none">
-        <span className={`block text-[15px] font-extrabold tracking-[-0.02em] ${inverse ? "text-white" : "text-[#001B50]"}`}>
+        <span className="block text-[15px] font-extrabold tracking-[-0.02em] text-white">
           Apna Islamabad
         </span>
-        <span className={`mt-1 block text-[11px] font-bold uppercase tracking-[0.22em] ${inverse ? "text-blue-100" : "text-[#0044A1]"}`}>
+        <span className="mt-1 block text-[11px] font-bold uppercase tracking-[0.22em] text-blue-100">
           Homes
         </span>
       </span>
